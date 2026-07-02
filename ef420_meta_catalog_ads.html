@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything for 420 × Meta Catalog Ads — Campaign Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #0a0910;
+  color: #fff;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* === HEADER === */
+.page-header {
+  padding: 28px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(124,58,237,0.08) 0%, transparent 100%);
+}
+.header-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.meta-wordmark { font-size: 13px; font-weight: 800; color: #1877F2; letter-spacing: -0.3px; }
+.divider { color: rgba(255,255,255,0.15); font-size: 16px; }
+.campaign-label { font-size: 12px; color: rgba(255,255,255,0.35); }
+.brand-name { font-size: 30px; font-weight: 900; letter-spacing: -1px; }
+.brand-name span { color: #a78bfa; }
+.brand-subtitle { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 3px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.badge { padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.badge-live { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+.badge-catalog { background: rgba(124,58,237,0.15); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.25); }
+
+/* === TABS === */
+.tabs-wrapper { padding: 32px 48px 0; }
+.tab-nav { display: flex; gap: 2px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.tab-btn {
+  background: none; border: none;
+  padding: 10px 22px 13px;
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.35); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.18s;
+  display: flex; align-items: center; gap: 7px;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: rgba(255,255,255,0.7); }
+.tab-btn.active { color: #fff; border-bottom-color: #7c3aed; }
+
+/* === PANELS === */
+.panel { display: none; padding: 36px 48px 0; }
+.panel.active { display: block; }
+.panel-inner { display: flex; gap: 36px; align-items: flex-start; }
+
+/* === PHONE FRAME === */
+.phone-wrap { min-width: 316px; width: 316px; }
+.phone-frame {
+  background: #1c1c1e; border-radius: 48px;
+  border: 7px solid #2a2a2c;
+  box-shadow: 0 0 0 1px #3a3a3c, 0 40px 100px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.08);
+  overflow: hidden; position: relative;
+}
+.phone-notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 96px; height: 26px;
+  background: #1c1c1e; border-radius: 0 0 18px 18px; z-index: 10;
+}
+.phone-screen { background: white; overflow: hidden; }
+
+/* === IG COMMON === */
+.ig-status-bar {
+  background: white; padding: 14px 16px 5px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ig-time { font-size: 12px; font-weight: 700; color: #000; }
+.ig-status-icons { font-size: 11px; display: flex; gap: 4px; }
+.ig-topnav {
+  background: white; padding: 6px 14px 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+}
+.ig-wordmark { font-size: 21px; font-weight: 900; font-style: italic; color: #000; letter-spacing: -1px; }
+.ig-topnav-icons { display: flex; gap: 14px; font-size: 18px; }
+.ig-post-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; background: white;
+}
+.ig-post-user { display: flex; align-items: center; gap: 9px; }
+.ig-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95, #1e1b4b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; color: white; letter-spacing: -0.5px;
+  box-shadow: 0 0 0 2px white, 0 0 0 3.5px #7c3aed;
+}
+.ig-username { font-size: 12px; font-weight: 700; color: #000; line-height: 1.3; }
+.ig-sponsored { font-size: 10px; color: #8e8e8e; }
+.ig-more { font-size: 18px; color: #000; line-height: 1; }
+
+/* === SINGLE IMAGE === */
+.ig-product-image { width: 100%; aspect-ratio: 1; overflow: hidden; background: #f0eeff; }
+.ig-product-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ig-cta-bar {
+  background: #1e0a3c; display: flex; align-items: center;
+  justify-content: space-between; padding: 11px 14px;
+}
+.ig-cta-domain { font-size: 10px; color: rgba(255,255,255,0.4); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.ig-cta-name { font-size: 13px; font-weight: 700; color: #fff; }
+.ig-cta-price { font-size: 11px; color: #c4b5fd; font-weight: 600; margin-top: 1px; }
+.ig-shop-btn {
+  background: #7c3aed; color: #fff; padding: 8px 15px;
+  border-radius: 6px; font-size: 12px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+}
+.ig-actions {
+  background: white; display: flex; align-items: center;
+  justify-content: space-between; padding: 9px 12px;
+}
+.ig-actions-left { display: flex; gap: 13px; }
+.ig-action { font-size: 22px; cursor: pointer; line-height: 1; }
+.ig-likes { font-size: 11px; font-weight: 700; color: #000; padding: 0 12px 3px; background: white; }
+.ig-caption { font-size: 11px; color: #000; padding: 2px 12px 12px; background: white; line-height: 1.5; }
+.ig-caption b { font-weight: 700; }
+
+/* Sale badge */
+.sale-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: #ef4444; color: white;
+  padding: 3px 8px; border-radius: 4px;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.ig-image-wrap { position: relative; }
+
+/* === BROWSER + FB === */
+.browser-frame {
+  background: #2c2c2e; border-radius: 12px;
+  overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.75);
+}
+.browser-chrome {
+  background: #3a3a3c; padding: 10px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.browser-dots { display: flex; gap: 6px; }
+.browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-red { background: #ff5f57; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #28c840; }
+.browser-url-bar {
+  flex: 1; background: rgba(255,255,255,0.09);
+  padding: 5px 12px; border-radius: 6px;
+  font-size: 11px; color: rgba(255,255,255,0.45);
+  display: flex; align-items: center; gap: 5px;
+}
+
+.fb-body { background: #f0f2f5; display: flex; min-height: 520px; }
+.fb-sidebar {
+  width: 190px; min-width: 190px; background: white;
+  padding: 14px 10px; border-right: 1px solid #e4e6eb;
+}
+.fb-logo { font-size: 30px; font-weight: 900; color: #1877F2; letter-spacing: -1px; padding: 4px 8px; margin-bottom: 12px; }
+.fb-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; color: #050505; margin-bottom: 2px;
+}
+.fb-nav-item:hover { background: #f0f2f5; }
+.fb-nav-item.active { background: #f0eeff; color: #7c3aed; font-weight: 600; }
+.fb-nav-icon { font-size: 18px; width: 22px; text-align: center; }
+
+.fb-feed { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.fb-story-row {
+  background: white; border-radius: 10px; padding: 10px;
+  display: flex; gap: 8px; border: 1px solid #e4e6eb; overflow: hidden;
+}
+.fb-story {
+  width: 64px; height: 88px; border-radius: 8px;
+  flex-shrink: 0; position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 4px;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+}
+.fb-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fb-story-label {
+  font-size: 8px; font-weight: 700; color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8); position: relative; z-index: 1; line-height: 1.2;
+}
+
+.fb-ad-card { background: white; border-radius: 10px; border: 1px solid #e4e6eb; overflow: hidden; }
+.fb-ad-header {
+  display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+}
+.fb-ad-user { display: flex; align-items: center; gap: 10px; }
+.fb-ad-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: white; flex-shrink: 0;
+}
+.fb-page-name { font-size: 13px; font-weight: 700; color: #050505; line-height: 1.3; }
+.fb-sponsored-label { font-size: 11px; color: #65676b; }
+.fb-more { font-size: 18px; color: #65676b; cursor: pointer; }
+.fb-ad-text { padding: 2px 14px 12px; font-size: 13px; color: #050505; line-height: 1.55; }
+.fb-ad-text b { font-weight: 700; }
+
+/* Carousel */
+.carousel-container { position: relative; }
+.carousel-track {
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x mandatory; border-top: 1px solid #e4e6eb;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-card { min-width: 175px; flex-shrink: 0; border-right: 1px solid #e4e6eb; scroll-snap-align: start; position: relative; }
+.carousel-card:last-child { border-right: none; }
+.carousel-img { width: 100%; aspect-ratio: 1; overflow: hidden; background: #f0eeff; }
+.carousel-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-sale {
+  position: absolute; top: 6px; left: 6px;
+  background: #ef4444; color: white; padding: 2px 6px;
+  border-radius: 3px; font-size: 10px; font-weight: 800;
+}
+.carousel-info { padding: 8px 10px; }
+.carousel-name { font-size: 12px; font-weight: 700; color: #050505; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carousel-price-row { display: flex; align-items: baseline; gap: 5px; margin-bottom: 7px; }
+.carousel-price { font-size: 12px; color: #7c3aed; font-weight: 700; }
+.carousel-orig { font-size: 10px; color: #999; text-decoration: line-through; }
+.carousel-btn {
+  display: block; width: 100%; background: #f0eeff;
+  color: #7c3aed; border: 1px solid #c4b5fd;
+  border-radius: 5px; padding: 5px; font-size: 11px;
+  font-weight: 700; text-align: center; cursor: pointer; font-family: inherit;
+}
+.carousel-nav { display: flex; justify-content: center; gap: 8px; padding: 8px; border-top: 1px solid #e4e6eb; }
+.carousel-nav-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: white; border: 1px solid #ccc; cursor: pointer;
+  font-size: 11px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.fb-reactions { padding: 6px 14px; font-size: 11px; color: #65676b; border-top: 1px solid #e4e6eb; display: flex; gap: 6px; }
+.fb-post-actions { display: flex; border-top: 1px solid #e4e6eb; }
+.fb-post-action {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 9px; cursor: pointer; font-size: 13px; color: #65676b;
+  font-weight: 600; font-family: inherit; border: none; background: none;
+}
+.fb-post-action:hover { background: #f0f2f5; }
+
+/* === COLLECTION AD === */
+.collection-hero { width: 100%; aspect-ratio: 1.1; position: relative; overflow: hidden; }
+.collection-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collection-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(10,9,16,0.2) 0%, rgba(10,9,16,0.8) 100%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+}
+.collection-headline { font-size: 16px; font-weight: 900; color: white; letter-spacing: -0.3px; }
+.collection-subline { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 3px; }
+.collection-cta-pill {
+  display: inline-block; margin-top: 10px;
+  background: #7c3aed; color: white;
+  padding: 7px 16px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+.collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #e0e0e0; }
+.collection-grid-item { aspect-ratio: 1; overflow: hidden; position: relative; background: #f0eeff; }
+.collection-grid-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collection-grid-item-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  padding: 8px 6px 5px; font-size: 9px; font-weight: 700; color: white;
+}
+.collection-footer {
+  background: white; padding: 10px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.collection-footer-brand { font-size: 12px; font-weight: 700; color: #050505; }
+.collection-footer-url { font-size: 10px; color: #8e8e8e; margin-top: 1px; }
+.collection-shop-btn {
+  background: #7c3aed; color: white; padding: 8px 14px;
+  border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+
+/* === INFO PANEL === */
+.info-panel { flex: 1; min-width: 0; }
+.info-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px; padding: 20px; margin-bottom: 14px;
+}
+.info-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.28); margin-bottom: 12px; }
+.info-format { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 7px; }
+.info-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+.info-desc b { color: rgba(255,255,255,0.75); font-weight: 600; }
+
+.copy-block { border-left: 3px solid #7c3aed; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px; background: rgba(124,58,237,0.06); }
+.copy-label { font-size: 10px; color: rgba(255,255,255,0.28); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 4px; }
+.copy-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+.tag {
+  display: inline-block;
+  background: rgba(124,58,237,0.1); color: #c4b5fd;
+  border: 1px solid rgba(124,58,237,0.2);
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 500; margin: 3px 2px;
+}
+
+.metrics-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.metric-box { }
+.metric-val { font-size: 22px; font-weight: 800; color: #a78bfa; letter-spacing: -0.5px; }
+.metric-lbl { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+.funnel-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.funnel-box { flex: 1; padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.03); text-align: center; }
+.funnel-box.active-box { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25); }
+.funnel-stage { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: rgba(255,255,255,0.25); margin-bottom: 3px; }
+.funnel-stage.active-stage { color: #a78bfa; }
+.funnel-format { font-size: 11px; color: rgba(255,255,255,0.45); }
+.funnel-format.active-format { color: white; font-weight: 600; }
+
+/* === BOTTOM SECTIONS === */
+.bottom-section { margin: 36px 48px 0; }
+.section-heading { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.5); margin-bottom: 18px; }
+
+.funnel-viz {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px; padding: 28px 32px;
+}
+.funnel-steps { display: flex; align-items: center; }
+.funnel-step { flex: 1; text-align: center; padding: 16px 8px; position: relative; }
+.funnel-step::after {
+  content: '→'; position: absolute; right: -6px; top: 50%;
+  transform: translateY(-60%); color: rgba(255,255,255,0.15); font-size: 20px;
+}
+.funnel-step:last-child::after { display: none; }
+.funnel-step-icon { font-size: 26px; margin-bottom: 8px; }
+.funnel-step-name { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+.funnel-step-type { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+.funnel-step-num { font-size: 22px; font-weight: 800; color: #a78bfa; letter-spacing: -0.5px; }
+.funnel-step-sub { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+.kpi-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; }
+.kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.8px; }
+.kpi-lbl { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+.kpi-note { font-size: 11px; margin-top: 8px; font-weight: 600; }
+.up { color: #22c55e; }
+.neutral { color: rgba(255,255,255,0.25); }
+
+.disclaimer {
+  margin-top: 20px; padding: 14px 18px;
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px; font-size: 11px; color: rgba(255,255,255,0.2); line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+═══════════════════════════════════════ -->
+<div class="page-header">
+  <div>
+    <div class="header-eyebrow">
+      <span class="meta-wordmark">Meta Ads</span>
+      <span class="divider">|</span>
+      <span class="campaign-label">Advantage+ Catalog Campaign Preview</span>
+    </div>
+    <div class="brand-name">Everything<span>for420</span></div>
+    <div class="brand-subtitle">Best Online Smoke Shop · Bongs, Vapes, THCa &amp; More · everythingfor420.com</div>
+  </div>
+  <div class="header-right">
+    <span class="badge badge-catalog">Catalog Ads</span>
+    <span class="badge badge-live">● Demo Preview</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     TABS
+═══════════════════════════════════════ -->
+<div class="tabs-wrapper">
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab(0)">📱 Instagram — Single Image</button>
+    <button class="tab-btn" onclick="switchTab(1)">🔄 Facebook — Carousel</button>
+    <button class="tab-btn" onclick="switchTab(2)">🪟 Instagram — Collection</button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 0 · Instagram Single Image
+═══════════════════════════════════════ -->
+<div class="panel active" id="panel-0">
+  <div class="panel-inner">
+
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ig-status-bar">
+            <span class="ig-time">9:41</span>
+            <div class="ig-status-icons"><span>▲▲▲</span><span>🔋</span></div>
+          </div>
+          <div class="ig-topnav">
+            <span class="ig-wordmark">Instagram</span>
+            <div class="ig-topnav-icons"><span>♡</span><span>✈</span></div>
+          </div>
+          <div class="ig-post-header">
+            <div class="ig-post-user">
+              <div class="ig-avatar">420</div>
+              <div>
+                <div class="ig-username">everythingfor420</div>
+                <div class="ig-sponsored">Sponsored · 💜</div>
+              </div>
+            </div>
+            <span class="ig-more">···</span>
+          </div>
+          <!-- Product image with sale badge -->
+          <div class="ig-image-wrap">
+            <div class="ig-product-image">
+              <img src="https://everythingfor420.com/cdn/shop/files/thunder-dome-heavy-hitter-p-blend-vaporizer-3500mg-1243503395.png?v=1781201650&width=533" alt="Thunder Dome Vaporizer">
+            </div>
+            <div class="sale-badge">20% OFF</div>
+          </div>
+          <div class="ig-cta-bar">
+            <div>
+              <div class="ig-cta-domain">EVERYTHINGFOR420.COM</div>
+              <div class="ig-cta-name">Thunder Dome Heavy Hitter · 3500mg</div>
+              <div class="ig-cta-price">$22.40 <span style="text-decoration:line-through;opacity:0.5;font-size:10px;">$27.99</span></div>
+            </div>
+            <div class="ig-shop-btn">Shop Now</div>
+          </div>
+          <div class="ig-actions">
+            <div class="ig-actions-left">
+              <span class="ig-action">♡</span>
+              <span class="ig-action">💬</span>
+              <span class="ig-action">↗</span>
+            </div>
+            <span class="ig-action">🔖</span>
+          </div>
+          <div class="ig-likes">11,204 likes</div>
+          <div class="ig-caption"><b>everythingfor420</b> Hit different. Save different. ⚡ The Thunder Dome packs 3500mg of premium P-Blend — big hits, bigger savings. Use code <b>420SAVE</b> for an extra 10% off.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info panel -->
+    <div class="info-panel">
+      <div class="info-card">
+        <div class="info-label">Ad Format</div>
+        <div class="info-format">Instagram Feed — Single Image</div>
+        <div class="info-desc">High-impact single-product ad optimized for cold traffic. The sale badge and bold price contrast create immediate scroll-stopping urgency in feed.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Ad Copy</div>
+        <div class="copy-block">
+          <div class="copy-label">Headline</div>
+          <div class="copy-text">"Hit Different. Save Different. ⚡"</div>
+        </div>
+        <div class="copy-block">
+          <div class="copy-label">Primary Text</div>
+          <div class="copy-text">"3500mg of premium P-Blend THC. 800K+ stoners already know — now it's your turn. Fast, discreet US shipping. 21+ only."</div>
+        </div>
+        <div class="copy-block">
+          <div class="copy-label">CTA</div>
+          <div class="copy-text">Shop Now → everythingfor420.com</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Target Audience</div>
+        <span class="tag">Cannabis Enthusiasts 21+</span>
+        <span class="tag">Vape Buyers</span>
+        <span class="tag">420 Interest</span>
+        <span class="tag">Competitor Customers</span>
+        <span class="tag">Lookalike 1–3%</span>
+        <span class="tag">Site Visitors</span>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Estimated Performance</div>
+        <div class="metrics-2x2">
+          <div class="metric-box"><div class="metric-val">2.4–3.8%</div><div class="metric-lbl">Est. CTR</div></div>
+          <div class="metric-box"><div class="metric-val">$14–20</div><div class="metric-lbl">Est. CPM</div></div>
+          <div class="metric-box"><div class="metric-val">3.1×</div><div class="metric-lbl">Est. ROAS</div></div>
+          <div class="metric-box"><div class="metric-val">$0.55</div><div class="metric-lbl">Est. CPC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 1 · Facebook Carousel
+═══════════════════════════════════════ -->
+<div class="panel" id="panel-1">
+  <div style="display:flex; gap:36px; align-items:flex-start;">
+
+    <div style="flex:1.5; min-width:0;">
+      <div class="browser-frame">
+        <div class="browser-chrome">
+          <div class="browser-dots">
+            <div class="browser-dot dot-red"></div>
+            <div class="browser-dot dot-yellow"></div>
+            <div class="browser-dot dot-green"></div>
+          </div>
+          <div class="browser-url-bar">
+            <span style="color:#22c55e;font-size:10px;">🔒</span>
+            <span>facebook.com</span>
+          </div>
+        </div>
+        <div class="fb-body">
+          <div class="fb-sidebar">
+            <div class="fb-logo">f</div>
+            <div class="fb-nav-item active"><span class="fb-nav-icon">🏠</span>Home</div>
+            <div class="fb-nav-item"><span class="fb-nav-icon">📹</span>Video</div>
+            <div class="fb-nav-item"><span class="fb-nav-icon">🛒</span>Marketplace</div>
+            <div class="fb-nav-item"><span class="fb-nav-icon">👥</span>Groups</div>
+            <div class="fb-nav-item"><span class="fb-nav-icon">🎮</span>Gaming</div>
+          </div>
+          <div class="fb-feed">
+            <!-- Stories -->
+            <div class="fb-story-row">
+              <div class="fb-story">
+                <img src="https://everythingfor420.com/cdn/shop/files/ghost-thc-a-slide-vaporizer-7000mg-1238535030.jpg?v=1778868730&width=300" alt="">
+                <span class="fb-story-label">Ghost 7000mg</span>
+              </div>
+              <div class="fb-story">
+                <img src="https://everythingfor420.com/cdn/shop/files/top-shelf-sherbanger-thca-flower-1183158335.jpg?v=1762539404&width=300" alt="">
+                <span class="fb-story-label">THCa Flower</span>
+              </div>
+              <div class="fb-story">
+                <img src="https://everythingfor420.com/cdn/shop/files/e420-mystery-box-1216718053.jpg?v=1768524911&width=300" alt="">
+                <span class="fb-story-label">Mystery Box</span>
+              </div>
+              <div class="fb-story" style="background:linear-gradient(135deg,#7c3aed,#1e1b4b);align-items:center;justify-content:center;">
+                <span style="font-size:24px;color:white;font-weight:300;position:relative;z-index:1;">+</span>
+              </div>
+            </div>
+            <!-- Ad post -->
+            <div class="fb-ad-card">
+              <div class="fb-ad-header">
+                <div class="fb-ad-user">
+                  <div class="fb-ad-avatar">420</div>
+                  <div>
+                    <div class="fb-page-name">Everything for 420</div>
+                    <div class="fb-sponsored-label">Sponsored · 🌐</div>
+                  </div>
+                </div>
+                <span class="fb-more">···</span>
+              </div>
+              <div class="fb-ad-text">
+                <b>800,000+ stoners trust us for top-shelf gear at fair prices.</b> 🔥 Vapes, bongs, THCa flower, mystery boxes &amp; more — all with fast, discreet US shipping. What are you waiting for?
+              </div>
+              <div class="carousel-container">
+                <div class="carousel-track" id="carousel">
+                  <div class="carousel-card">
+                    <div class="carousel-img"><img src="https://everythingfor420.com/cdn/shop/files/thunder-dome-heavy-hitter-p-blend-vaporizer-3500mg-1243503395.png?v=1781201650&width=400" alt="Thunder Dome"></div>
+                    <div class="carousel-sale">20% OFF</div>
+                    <div class="carousel-info">
+                      <div class="carousel-name">Thunder Dome P-Blend · 3500mg</div>
+                      <div class="carousel-price-row"><span class="carousel-price">$22.40</span><span class="carousel-orig">$27.99</span></div>
+                      <button class="carousel-btn">Shop Now</button>
+                    </div>
+                  </div>
+                  <div class="carousel-card">
+                    <div class="carousel-img"><img src="https://everythingfor420.com/cdn/shop/files/cake-thca-liquid-live-diamonds-thc-a-vaporizer-6000mg-1234306112.jpg?v=1777068430&width=400" alt="CAKE Vape"></div>
+                    <div class="carousel-info">
+                      <div class="carousel-name">CAKE THCa Live Diamonds · 6000mg</div>
+                      <div class="carousel-price-row"><span class="carousel-price">$29.99</span></div>
+                      <button class="carousel-btn">Shop Now</button>
+                    </div>
+                  </div>
+                  <div class="carousel-card">
+                    <div class="carousel-img"><img src="https://everythingfor420.com/cdn/shop/files/ghost-thc-a-slide-vaporizer-7000mg-1238535030.jpg?v=1778868730&width=300" alt="Ghost Vape"></div>
+                    <div class="carousel-info">
+                      <div class="carousel-name">Ghost THC-A Slide · 7000mg</div>
+                      <div class="carousel-price-row"><span class="carousel-price">$29.99</span></div>
+                      <button class="carousel-btn">Shop Now</button>
+                    </div>
+                  </div>
+                  <div class="carousel-card">
+                    <div class="carousel-img"><img src="https://everythingfor420.com/cdn/shop/files/bubblegum-dab-rig-8in-32746475094095.jpg?v=1701891411&width=400" alt="Bubblegum Rig"></div>
+                    <div class="carousel-sale">15% OFF</div>
+                    <div class="carousel-info">
+                      <div class="carousel-name">Bubblegum Dab Rig · 8in</div>
+                      <div class="carousel-price-row"><span class="carousel-price">$59.50</span><span class="carousel-orig">$69.99</span></div>
+                      <button class="carousel-btn">Shop Now</button>
+                    </div>
+                  </div>
+                  <div class="carousel-card">
+                    <div class="carousel-img"><img src="https://everythingfor420.com/cdn/shop/files/e420-mystery-box-1216718053.jpg?v=1768524911&width=400" alt="Mystery Box"></div>
+                    <div class="carousel-info">
+                      <div class="carousel-name">E420 Mystery Box</div>
+                      <div class="carousel-price-row"><span class="carousel-price">From $49.99</span></div>
+                      <button class="carousel-btn">Shop Now</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="carousel-nav">
+                  <button class="carousel-nav-btn" onclick="scrollCar(-1)">◀</button>
+                  <button class="carousel-nav-btn" onclick="scrollCar(1)">▶</button>
+                </div>
+              </div>
+              <div class="fb-reactions">👍 8.3k &nbsp;·&nbsp; 💬 941 comments &nbsp;·&nbsp; ↗ 312 shares</div>
+              <div class="fb-post-actions">
+                <button class="fb-post-action">👍 Like</button>
+                <button class="fb-post-action">💬 Comment</button>
+                <button class="fb-post-action">↗ Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel" style="max-width:270px; min-width:240px;">
+      <div class="info-card">
+        <div class="info-label">Ad Format</div>
+        <div class="info-format">Facebook Feed — Carousel</div>
+        <div class="info-desc">5 products across every major category — vapes, bongs, flower, mystery boxes. Gives the algorithm maximum signal to find the right product for each user.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Catalog Strategy</div>
+        <div class="info-desc">Meta's <b>Advantage+ Catalog</b> auto-optimizes card order per user. A vape buyer sees vapes first; a bong buyer sees glass first. No extra effort required.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Sale Price Display</div>
+        <div class="info-desc">Strikethrough pricing shown automatically when sale prices are in the catalog feed — a proven conversion trigger at no extra creative cost.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Performance</div>
+        <div class="metrics-2x2">
+          <div class="metric-box"><div class="metric-val">5</div><div class="metric-lbl">Categories shown</div></div>
+          <div class="metric-box"><div class="metric-val">3.5×</div><div class="metric-lbl">Est. ROAS</div></div>
+          <div class="metric-box"><div class="metric-val">~$16</div><div class="metric-lbl">Est. CPA</div></div>
+          <div class="metric-box"><div class="metric-val">$0.45</div><div class="metric-lbl">Est. CPC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANEL 2 · Collection Ad
+═══════════════════════════════════════ -->
+<div class="panel" id="panel-2">
+  <div class="panel-inner">
+
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ig-status-bar">
+            <span class="ig-time">9:41</span>
+            <div class="ig-status-icons"><span>▲▲▲</span><span>🔋</span></div>
+          </div>
+          <div class="ig-topnav">
+            <span class="ig-wordmark">Instagram</span>
+            <div class="ig-topnav-icons"><span>♡</span><span>✈</span></div>
+          </div>
+          <div class="ig-post-header">
+            <div class="ig-post-user">
+              <div class="ig-avatar">420</div>
+              <div>
+                <div class="ig-username">everythingfor420</div>
+                <div class="ig-sponsored">Sponsored · 💜</div>
+              </div>
+            </div>
+            <span class="ig-more">···</span>
+          </div>
+          <!-- Collection hero — Mystery Box -->
+          <div class="collection-hero">
+            <img src="https://everythingfor420.com/cdn/shop/files/e420-mystery-box-1216718053.jpg?v=1768524911&width=600" alt="Mystery Box">
+            <div class="collection-hero-overlay">
+              <div class="collection-headline">What's in the Box? 👀 Only One Way to Find Out.</div>
+              <div class="collection-subline">E420 Mystery Box — From $49.99 · Free Shipping</div>
+              <div class="collection-cta-pill">Open the Box ↗</div>
+            </div>
+          </div>
+          <!-- 3-product grid -->
+          <div class="collection-grid">
+            <div class="collection-grid-item">
+              <img src="https://everythingfor420.com/cdn/shop/files/thunder-dome-heavy-hitter-p-blend-vaporizer-3500mg-1243503395.png?v=1781201650&width=300" alt="Thunder Dome">
+              <div class="collection-grid-item-label">Thunder Dome · $22.40</div>
+            </div>
+            <div class="collection-grid-item">
+              <img src="https://everythingfor420.com/cdn/shop/files/cake-thca-liquid-live-diamonds-thc-a-vaporizer-6000mg-1234306112.jpg?v=1777068430&width=300" alt="CAKE Vape">
+              <div class="collection-grid-item-label">CAKE 6000mg · $29.99</div>
+            </div>
+            <div class="collection-grid-item">
+              <img src="https://everythingfor420.com/cdn/shop/files/bubblegum-dab-rig-8in-32746475094095.jpg?v=1701891411&width=300" alt="Dab Rig">
+              <div class="collection-grid-item-label">Bubblegum Rig · $59.50</div>
+            </div>
+          </div>
+          <div class="collection-footer">
+            <div>
+              <div class="collection-footer-brand">Everything for 420</div>
+              <div class="collection-footer-url">everythingfor420.com</div>
+            </div>
+            <div class="collection-shop-btn">Shop All</div>
+          </div>
+          <div class="ig-actions">
+            <div class="ig-actions-left">
+              <span class="ig-action">♡</span>
+              <span class="ig-action">💬</span>
+              <span class="ig-action">↗</span>
+            </div>
+            <span class="ig-action">🔖</span>
+          </div>
+          <div class="ig-caption"><b>everythingfor420</b> The mystery is half the fun 🎁 Could be a vape, could be glass, could be flower — always worth more than you paid 🔥</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-card">
+        <div class="info-label">Ad Format</div>
+        <div class="info-format">Instagram — Collection Ad</div>
+        <div class="info-desc">The Mystery Box hero creates massive curiosity-driven clicks. The supporting grid shows what buyers could win — anchoring perceived value before they even tap.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Funnel Placement</div>
+        <div class="funnel-row">
+          <div class="funnel-box"><div class="funnel-stage">TOFU</div><div class="funnel-format">Single Image</div></div>
+          <div class="funnel-box"><div class="funnel-stage">MOFU</div><div class="funnel-format">Carousel</div></div>
+          <div class="funnel-box active-box"><div class="funnel-stage active-stage">BOFU ←</div><div class="funnel-format active-format">Collection</div></div>
+        </div>
+        <div class="info-desc" style="margin-top:4px;">Retargets users who browsed the site or viewed product pages but didn't add to cart. The Mystery Box angle re-engages even price-sensitive shoppers.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Why Mystery Box?</div>
+        <div class="info-desc">Mystery boxes have <b>2–4× higher CTR</b> than standard product ads — curiosity gap psychology drives clicks, and the "value greater than cost" angle removes purchase hesitation.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Performance (Retargeting)</div>
+        <div class="metrics-2x2">
+          <div class="metric-box"><div class="metric-val">4.5×</div><div class="metric-lbl">Est. ROAS</div></div>
+          <div class="metric-box"><div class="metric-val">$65</div><div class="metric-lbl">Est. AOV</div></div>
+          <div class="metric-box"><div class="metric-val">9–14%</div><div class="metric-lbl">Conv. Rate</div></div>
+          <div class="metric-box"><div class="metric-val">$10–14</div><div class="metric-lbl">Est. CPA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FULL-FUNNEL VIZ
+═══════════════════════════════════════ -->
+<div class="bottom-section">
+  <div class="section-heading">Full-Funnel Campaign Architecture</div>
+  <div class="funnel-viz">
+    <div class="funnel-steps">
+      <div class="funnel-step">
+        <div class="funnel-step-icon">📱</div>
+        <div class="funnel-step-name">Awareness</div>
+        <div class="funnel-step-type">IG Single Image</div>
+        <div class="funnel-step-num">2.1M</div>
+        <div class="funnel-step-sub">Est. Reach / mo</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-icon">🔄</div>
+        <div class="funnel-step-name">Consideration</div>
+        <div class="funnel-step-type">FB Carousel</div>
+        <div class="funnel-step-num">310K</div>
+        <div class="funnel-step-sub">Site Visitors</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-icon">🪟</div>
+        <div class="funnel-step-name">Conversion</div>
+        <div class="funnel-step-type">Collection Retarget</div>
+        <div class="funnel-step-num">4.5×</div>
+        <div class="funnel-step-sub">Est. ROAS</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-icon">♻️</div>
+        <div class="funnel-step-name">Retention</div>
+        <div class="funnel-step-type">Dynamic Product Ads</div>
+        <div class="funnel-step-num">LTV+</div>
+        <div class="funnel-step-sub">Repeat Purchase</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     KPI GRID
+═══════════════════════════════════════ -->
+<div class="bottom-section">
+  <div class="section-heading">Projected KPIs — $5,000/mo Ad Spend</div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:#a78bfa;">3.7×</div>
+      <div class="kpi-lbl">Blended ROAS</div>
+      <div class="kpi-note up">↑ Smoke shop avg: 2.3×</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:#818cf8;">$18.5K</div>
+      <div class="kpi-lbl">Est. Monthly Revenue</div>
+      <div class="kpi-note up">↑ From $5K spend</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:#34d399;">$14</div>
+      <div class="kpi-lbl">Est. CPA (Cost Per Order)</div>
+      <div class="kpi-note neutral">Avg order: $52</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:#f472b6;">1.4M</div>
+      <div class="kpi-lbl">Est. Monthly Impressions</div>
+      <div class="kpi-note neutral">Across all formats</div>
+    </div>
+  </div>
+  <div class="disclaimer">
+    ⚠️ Demo preview for sales purposes. Metrics are projections based on DTC e-commerce and smoke shop industry benchmarks — actual performance will vary. Everything for 420 sells hemp-derived THC products subject to Meta's advertising policies. Campaigns require compliant ad creative, proper age gating (21+), and may require a special ad category designation depending on product category.
+  </div>
+</div>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+function scrollCar(dir) {
+  const el = document.getElementById('carousel');
+  el.scrollBy({ left: dir * 175, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
